@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix College Values</title>
+    <style>
+        :root {
+            --bg-color: #f0f8ff;
+            --text-color: #222;
+            --kind-color: #ff69b4;
+            --respect-color: #4169e1;
+            --safe-color: #32cd32;
+            --achieve-color: #ffa500;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container {
+            width: 90%;
+            max-width: 800px;
+            padding: 40px;
+            border-radius: 30px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .symbol {
+            font-size: 150px;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .word {
+            font-size: 80px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        /* Summary Page Styles */
+        .summary-box {
+            text-align: left;
+            font-size: 24px;
+            line-height: 1.6;
+        }
+
+        .summary-item {
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 30px;
+            cursor: pointer;
+            background-color: #555;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="start-screen" class="screen active">
+        <h1 style="font-size: 40px;">Phoenix College Values</h1>
+        <p style="font-size: 24px;">Click the button to start</p>
+        <button onclick="startPresentation()">START ▶️</button>
+    </div>
+
+    <div id="screen-kind" class="screen">
+        <span class="symbol">❤️</span>
+        <p class="word" style="color: var(--kind-color);">Kind</p>
+    </div>
+
+    <div id="screen-respect" class="screen">
+        <span class="symbol">🤝</span>
+        <p class="word" style="color: var(--respect-color);">Respect</p>
+    </div>
+
+    <div id="screen-safe" class="screen">
+        <span class="symbol">🛡️</span>
+        <p class="word" style="color: var(--safe-color);">Safe</p>
+    </div>
+
+    <div id="screen-achieve" class="screen">
+        <span class="symbol">🌟</span>
+        <p class="word" style="color: var(--achieve-color);">Achieve</p>
+    </div>
+
+    <div id="screen-summary" class="screen">
+        <h2 style="font-size: 40px;">Our Values</h2>
+        <div class="summary-box">
+            <div class="summary-item" style="background: #fff0f5;">❤️ <b>Kind:</b> We use nice words.</div>
+            <div class="summary-item" style="background: #e6f0ff;">🤝 <b>Respect:</b> We listen to others.</div>
+            <div class="summary-item" style="background: #f0fff0;">🛡️ <b>Safe:</b> We keep our hands to ourselves.</div>
+            <div class="summary-item" style="background: #fff9e6;">🌟 <b>Achieve:</b> We try our best!</div>
+        </div>
+        <button onclick="location.reload()" style="margin-top:20px; font-size: 20px;">Play Again 🔄</button>
+    </div>
+</div>
+
+<script>
+    const screens = [
+        { id: 'screen-kind', text: 'Kind. We use nice words and help our friends.' },
+        { id: 'screen-respect', text: 'Respect. We listen and wait our turn.' },
+        { id: 'screen-safe', text: 'Safe. We keep our bodies safe and follow rules.' },
+        { id: 'screen-achieve', text: 'Achieve. We try our best every day.' },
+        { id: 'screen-summary', text: 'These are our Phoenix College values. Kind, Respect, Safe, and Achieve.' }
+    ];
+
+    let currentStep = 0;
+
+    function speak(message) {
+        const msg = new SpeechSynthesisUtterance();
+        msg.text = message;
+        msg.rate = 0.9; // Slightly slower for clarity
+        window.speechSynthesis.speak(msg);
+    }
+
+    function showNext() {
+        if (currentStep < screens.length) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            
+            // Show current screen
+            const current = screens[currentStep];
+            document.getElementById(current.id).classList.add('active');
+            
+            // Speak the text
+            speak(current.text);
+
+            currentStep++;
+            // Move to next after 4 seconds
+            setTimeout(showNext, 4500);
+        }
+    }
+
+    function startPresentation() {
+        document.getElementById('start-screen').classList.remove('active');
+        showNext();
+    }
+</script>
+
+</body>
+</html>
