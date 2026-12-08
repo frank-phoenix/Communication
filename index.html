@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phoenix College — Communication Hub</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #16202a;
+      --muted: #4b5d73;
+      --accent: #1d5fd6;
+      --accent-hover: #1548a6;
+      --border: #d7e0ec;
+      --focus: #ffbf00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    header {
+      background-color: var(--card);
+      border-bottom: 2px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 20px 48px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .activity-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 110px;
+      padding: 20px 22px;
+      background-color: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      border: 2px solid var(--border);
+      border-left: 8px solid var(--accent);
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(22, 32, 42, 0.05);
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .activity-btn:hover {
+      transform: translateY(-2px);
+      background-color: #eef4ff;
+      border-color: var(--accent);
+    }
+
+    .activity-btn:focus {
+      outline: 4px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .activity-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .activity-file {
+      font-size: 0.85rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 12px 20px 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Communication Activities</h1>
+    <p>Select an activity to open</p>
+  </header>
+
+  <main>
+    <nav class="grid" aria-label="Communication activities">
+      <a class="activity-btn" href="College%20Values.html">
+        <span class="activity-title">College Values</span>
+        <span class="activity-file">College Values.html</span>
+      </a>
+
+      <a class="activity-btn" href="Food%20I%20like.html">
+        <span class="activity-title">Food I Like</span>
+        <span class="activity-file">Food I like.html</span>
+      </a>
+
+      <a class="activity-btn" href="Future%20Timetable%20New.html">
+        <span class="activity-title">Future Timetable</span>
+        <span class="activity-file">Future Timetable New.html</span>
+      </a>
+
+      <a class="activity-btn" href="I%20Like.html">
+        <span class="activity-title">I Like</span>
+        <span class="activity-file">I Like.html</span>
+      </a>
+
+      <a class="activity-btn" href="I%20live%20with.html">
+        <span class="activity-title">I Live With</span>
+        <span class="activity-file">I live with.html</span>
+      </a>
+
+      <a class="activity-btn" href="Personal%20Care%20Checklist.html">
+        <span class="activity-title">Personal Care Checklist</span>
+        <span class="activity-file">Personal Care Checklist.html</span>
+      </a>
+
+      <a class="activity-btn" href="phoenix_college_coreboard.html">
+        <span class="activity-title">Core Board</span>
+        <span class="activity-file">phoenix_college_coreboard.html</span>
+      </a>
+
+      <a class="activity-btn" href="phoenix_colourful_semantics_new.html">
+        <span class="activity-title">Colourful Semantics</span>
+        <span class="activity-file">phoenix_colourful_semantics_new.html</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer>
+    Phoenix College &bull; Communication
+  </footer>
+</body>
+</html>
